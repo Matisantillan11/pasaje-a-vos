@@ -1,0 +1,782 @@
+import {
+  Meta,
+  ColorPalette,
+  ColorItem,
+  Unstyled,
+} from "@storybook/addon-docs/blocks";
+
+import { Button, Input } from "../components/ui";
+
+<Meta title="Foundations" />
+
+# Foundations
+
+Pasaje A Vos — _"la aventura de ser quien viniste a ser"_ — designs
+transformative trips for creative women. The signature Instagram yellow is the
+page itself and a deep plum carries text, buttons, hover and focus (the
+plum-night dark theme flips it: plum floor, yellow primary), and lilac, terracotta and olive give each
+section its own landscape color. **Montserrat** does all the talking. The public
+pages read as a travel journal: photos taped onto the yellow page, plum stickers,
+the seal and dove as stamps. Shapes are round and friendly (12px base, pill
+chips); paper is square-cornered.
+
+**Creative North Star: "The Welcome-Kit Travel Journal"**
+
+This page is the living, rendered counterpart of `DESIGN.md` (repo root) — every
+value below is copied from there, not re-derived. **If the two ever disagree**,
+`DESIGN.md` is the source of truth; **fix this page to match it**.
+
+**Key characteristics**
+
+- Yellow page (`var(--color-background)`) with pale yellow cards.
+- Deep plum `primary` / `accent` for text, actions, hover and focus.
+- A multi-hue brand palette (yellow, lilac, terracotta, olive) used as
+  section/surface color, not as UI text color.
+- Montserrat for everything: Black with tight tracking for headlines, Regular
+  for body, Italic for captions.
+- Round, friendly geometry: 12px base radius, pill chips; paper (prints, journal
+  pages) stays square-cornered.
+- Travel-journal component language: taped prints, washi tape, plum stickers,
+  seal and dove stamps.
+- Dark mode is "plum night": a plum-tinted floor with yellow as the primary.
+
+## Colors
+
+### Brand
+
+<ColorPalette>
+  <ColorItem
+    title="Primary"
+    subtitle="Plum in light, signature yellow in dark — primary actions, links, focus"
+    colors={{ primary: "var(--color-primary)" }}
+  />
+  <ColorItem
+    title="Primary Foreground"
+    subtitle="Text/icon color on top of primary fills"
+    colors={{ "primary-foreground": "var(--color-primary-foreground)" }}
+  />
+</ColorPalette>
+
+### Surface
+
+<ColorPalette>
+  <ColorItem
+    title="Background"
+    subtitle="Page background — the signature Instagram yellow"
+    colors={{ background: "var(--color-background)" }}
+  />
+  <ColorItem
+    title="Card"
+    subtitle="Card, popover and dialog fill — pale yellow on the yellow floor"
+    colors={{ card: "var(--color-card)" }}
+  />
+  <ColorItem
+    title="Border"
+    subtitle="Dark yellow border for cards and inputs (3.7:1 on the page)"
+    colors={{ border: "var(--color-border)" }}
+  />
+</ColorPalette>
+
+### Text
+
+<ColorPalette>
+  <ColorItem
+    title="Foreground"
+    subtitle="Headings and body — the deck's text plum, a near-black with a plum soul"
+    colors={{ foreground: "var(--color-foreground)" }}
+  />
+  <ColorItem
+    title="Muted Foreground"
+    subtitle="Secondary copy, captions, supporting text"
+    colors={{ "muted-foreground": "var(--color-muted-foreground)" }}
+  />
+</ColorPalette>
+
+### Semantic
+
+<ColorPalette>
+  <ColorItem
+    title="Destructive"
+    subtitle="Destructive actions/states"
+    colors={{ destructive: "var(--color-destructive)" }}
+  />
+</ColorPalette>
+
+### Brand palette
+
+Inferred from the Instagram posts and the Córdoba deck (`--color-brand-*`
+scales in `app/globals.css`). Use them as section/surface color — never yellow
+text on light surfaces, never white text on yellow, terracotta or olive.
+
+<ColorPalette>
+  <ColorItem
+    title="Plum"
+    subtitle="#5A0528 — anchor color, primary action"
+    colors={{
+      300: "var(--color-brand-plum-300)",
+      700: "var(--color-brand-plum-700)",
+      900: "var(--color-brand-plum-900)",
+      950: "var(--color-brand-plum-950)",
+    }}
+  />
+  <ColorItem
+    title="Yellow"
+    subtitle="#FFF361 — light page background, dark-mode primary"
+    colors={{
+      200: "var(--color-brand-yellow-200)",
+      400: "var(--color-brand-yellow-400)",
+      700: "var(--color-brand-yellow-700)",
+    }}
+  />
+  <ColorItem
+    title="Lilac"
+    subtitle="#CC9DDB — the dove mark"
+    colors={{
+      200: "var(--color-brand-lilac-200)",
+      400: "var(--color-brand-lilac-400)",
+      700: "var(--color-brand-lilac-700)",
+    }}
+  />
+  <ColorItem
+    title="Terracotta"
+    subtitle="#E95E32 — section color"
+    colors={{
+      300: "var(--color-brand-terracotta-300)",
+      600: "var(--color-brand-terracotta-600)",
+      800: "var(--color-brand-terracotta-800)",
+    }}
+  />
+  <ColorItem
+    title="Olive"
+    subtitle="#AA9F31 — section color"
+    colors={{
+      400: "var(--color-brand-olive-400)",
+      700: "var(--color-brand-olive-700)",
+      900: "var(--color-brand-olive-900)",
+    }}
+  />
+  <ColorItem
+    title="Cream / Sand"
+    subtitle="#F2F1EB / #EDE1CF — light pages"
+    colors={{
+      cream: "var(--color-brand-cream)",
+      sand: "var(--color-brand-sand)",
+    }}
+  />
+</ColorPalette>
+
+Warning/success/info use the muted status scales kept from the boilerplate — the
+brand material defines none.
+
+### Section color fields
+
+One field per section, full bleed; fields alternate with the yellow page and two
+colored fields never touch. Brand primitives are named directly only for these
+fields and for journal paper — semantic tokens everywhere else.
+
+- **Yellow page** (`background`) — hero, place, founders, investment, header/footer.
+- **Terracotta-400** (`#F0A68F`) with plum-950 text and 2px plum-950 rules — the
+  audience band.
+- **Lilac-400** (`#CC9DDB`) with plum-950 text — the five-days journal.
+- **Plum-900** (`#5A0528`) — the closing call. **The Dark Scope Rule:** the
+  `dark` class goes on the copy column only, so the semantic tokens flip locally
+  (yellow primary button) while the taped print keeps its light paper.
+
+### Browser surfaces
+
+`::selection` is `primary` on `primary-foreground`; `scrollbar-color` is a
+`primary` thumb on a `background` track; `scroll-padding-top: 5.5rem` clears
+the sticky header, and smooth scrolling resets to `auto` under reduced motion.
+
+## Typography
+
+**Montserrat** carries everything — the dominant family in the Córdoba deck
+and the typeface of the Instagram posts — loaded with `next/font/google`
+(variable weight, normal + italic). The hand-lettered **PASAJE A VOS** wordmark is a logo, not a
+font.
+
+<Unstyled>
+  <table className="w-full border-collapse">
+    <thead>
+      <tr>
+        <th className="border-b-2 border-borders-primary py-2 pr-6 pl-0 text-left whitespace-nowrap">
+          Token
+        </th>
+        <th className="border-b-2 border-borders-primary py-2 pr-6 pl-0 text-left whitespace-nowrap">
+          Sample
+        </th>
+        <th className="border-b-2 border-borders-primary py-2 pr-6 pl-0 text-left whitespace-nowrap">
+          Specs
+        </th>
+        <th className="border-b-2 border-borders-primary py-2 pr-6 pl-0 text-left whitespace-nowrap">
+          Use
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <code>heading-1</code>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <span
+            className="text-text-primary"
+            style={{
+              fontFamily: "var(--font-montserrat), sans-serif",
+              fontSize: 60,
+              fontWeight: 900,
+              lineHeight: 0.92,
+              letterSpacing: "-0.04em",
+            }}
+          >
+            Aa
+          </span>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          clamp(3.25rem, 8vw, 6rem) (52 → 96px), 900, −0.04em, leading 0.92
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          Page hero headline
+        </td>
+      </tr>
+      <tr>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <code>heading-2</code>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <span
+            className="text-text-primary"
+            style={{
+              fontFamily: "var(--font-montserrat), sans-serif",
+              fontSize: 48,
+              fontWeight: 900,
+              lineHeight: 0.98,
+              letterSpacing: "-0.035em",
+            }}
+          >
+            Aa
+          </span>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          clamp(2.25rem, 5vw, 4rem) (36 → 64px), 900, −0.035em
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          Section headlines
+        </td>
+      </tr>
+      <tr>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <code>subhead</code>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <span
+            className="text-text-primary"
+            style={{
+              fontFamily: "var(--font-montserrat), sans-serif",
+              fontSize: 20,
+              fontWeight: 900,
+              lineHeight: 1.3,
+            }}
+          >
+            Aa
+          </span>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          20px, 900, normal tracking
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          In-section headings
+        </td>
+      </tr>
+      <tr>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <code>title</code>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <span
+            className="text-text-primary"
+            style={{
+              fontFamily: "var(--font-montserrat), sans-serif",
+              fontSize: 18,
+              fontWeight: 700,
+              lineHeight: 1.3,
+            }}
+          >
+            Aa
+          </span>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          18px, 700, normal tracking
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          Card/feature titles
+        </td>
+      </tr>
+      <tr>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <code>label</code>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <span
+            className="text-text-primary"
+            style={{
+              fontFamily: "var(--font-montserrat), sans-serif",
+              fontSize: 14,
+              fontWeight: 600,
+              lineHeight: 1.3,
+            }}
+          >
+            Aa
+          </span>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          14px, 600, normal tracking
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          Small UI labels
+        </td>
+      </tr>
+      <tr>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <code>label-caps</code>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <span
+            className="text-text-primary"
+            style={{
+              fontFamily: "var(--font-montserrat), sans-serif",
+              fontSize: 12,
+              fontWeight: 600,
+              lineHeight: 1.3,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+            }}
+          >
+            Aa
+          </span>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          12px, 600, 0.14em, uppercase
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          The “Día N” line inside a day tab only
+        </td>
+      </tr>
+      <tr>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <code>body</code>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <span
+            className="text-text-primary"
+            style={{
+              fontFamily: "var(--font-montserrat), sans-serif",
+              fontSize: 18,
+              fontWeight: 400,
+              lineHeight: 1.6,
+            }}
+          >
+            Aa
+          </span>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          18px, 400, normal tracking
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          Lead/body paragraphs
+        </td>
+      </tr>
+      <tr>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <code>caption-print</code>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          <span
+            className="text-text-primary"
+            style={{
+              fontFamily: "var(--font-montserrat), sans-serif",
+              fontSize: 16,
+              fontWeight: 400,
+              fontStyle: "italic",
+              lineHeight: 1.375,
+            }}
+          >
+            Aa
+          </span>
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          14px → 16px, 400 italic
+        </td>
+        <td className="border-b border-borders-primary py-4 pr-6 pl-0 align-middle">
+          Captions under taped prints
+        </td>
+      </tr>
+      <tr>
+        <td className="py-4 pr-6 pl-0 align-middle">
+          <code>caption</code>
+        </td>
+        <td className="py-4 pr-6 pl-0 align-middle">
+          <span
+            className="text-text-tertiary"
+            style={{
+              fontFamily: "var(--font-montserrat), sans-serif",
+              fontSize: 12,
+              fontWeight: 400,
+              lineHeight: 1.3,
+            }}
+          >
+            Aa
+          </span>
+        </td>
+        <td className="py-4 pr-6 pl-0 align-middle">
+          12px, 400, normal tracking
+        </td>
+        <td className="py-4 pr-6 pl-0 align-middle">Tooltip/badge microcopy</td>
+      </tr>
+    </tbody>
+  </table>
+</Unstyled>
+
+**Principles**
+
+- **Black headlines, tightly set** — every headline is weight 900 with negative
+  tracking (−0.03em to −0.04em) and sub-1 line height, stepping down fluidly
+  with `clamp()`.
+- **Weight, not size, does most of the emphasis work** below the headlines — a
+  900 subhead next to 400 body reads as hierarchy without a bigger size.
+- **The No-Kicker Rule** — no eyebrow or kicker above a headline; the headline
+  opens the section. Uppercase with wide tracking survives only inside a control
+  (the day tab's “Día N”) and on the “Agotado” stamp.
+
+## Layout
+
+**Spacing** — base unit `4px` (Tailwind's default scale), confirmed token, no
+custom named spacing scale.
+
+**Section rhythm** — `py-24` (96px) on mobile, `lg:py-32` (128px) on desktop.
+
+**Container** — `max-w-6xl` (72rem) centered with a `px-5` (20px) gutter,
+`sm:px-8` (32px). Section fields are full-bleed; the container sits inside them.
+Sections are one column on mobile and an asymmetric two-column grid at `lg:`.
+
+**Responsive strategy** — default Tailwind breakpoints, no custom overrides.
+`sm:` raises gutters, print padding and type steps; `lg:` is where sections go
+two-column and the nav appears.
+
+**The Inside-the-Gutter Rule** — on mobile every collage piece (tape, stickers,
+stamps, rotated prints) stays inside the 20px gutter; negative offsets that let
+pieces hang past the edge start only at `sm:`. `<main>` carries
+`overflow-x-clip` as the safety net, never as the fix.
+
+## Shapes
+
+### Border radius scale
+
+`--radius` is `0.75rem` (12px, "round"), matching the rounded photo frames and
+pill date chips in the deck:
+
+<Unstyled>
+  <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
+    {[
+      {
+        token: "full",
+        value: "9999px",
+        radius: 9999,
+        use: "Pills, badges, date chips, avatars",
+      },
+      {
+        token: "2xl",
+        value: "16px",
+        radius: 16,
+        use: "Cards, feature tiles, modals",
+      },
+      {
+        token: "xl",
+        value: "16px",
+        radius: 16,
+        use: "Secondary tiles, tooltips/popovers",
+      },
+      {
+        token: "lg",
+        value: "12px",
+        radius: 12,
+        use: "Larger chrome",
+      },
+      { token: "md", value: "10px", radius: 10, use: "Buttons, form inputs" },
+      {
+        token: "sm",
+        value: "8px",
+        radius: 8,
+        use: "Fine details",
+      },
+      {
+        token: "none",
+        value: "0px",
+        radius: 0,
+        use: "Taped prints, journal pages",
+      },
+    ].map((item) => (
+      <div
+        key={item.token}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 8,
+          width: 120,
+        }}
+      >
+        <div
+          className="bg-base-gray border border-borders-primary"
+          style={{
+            width: 64,
+            height: 64,
+            borderRadius: item.radius,
+          }}
+        />
+        <strong style={{ fontSize: 13 }}>{item.token}</strong>
+        <span className="text-text-tertiary" style={{ fontSize: 12 }}>
+          {item.value}
+        </span>
+        <span
+          className="text-text-tertiary"
+          style={{ fontSize: 11, textAlign: "center" }}
+        >
+          {item.use}
+        </span>
+      </div>
+    ))}
+  </div>
+</Unstyled>
+
+Buttons (`md`) stay a little tighter than the cards around them (`2xl`).
+
+**The Square Paper Rule** — prints and journal pages are cut paper: square
+corners, no border. Rounding belongs to UI and to stickers.
+
+**The Tilted Paper Rule** — rotation lives only on the paper layer: prints,
+tape, stickers, stamps and the backing sheet of a journal page. Headlines, copy,
+chips and CTAs stay level; a tilted page rotates an `aria-hidden` backing sheet
+and keeps its content upright.
+
+## Elevation & depth
+
+Day-to-day section/card hierarchy leans first on the warm neutral ladder (background →
+card → border); the shadow ladder below is reserved for things that float
+above the page.
+
+<Unstyled>
+  <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
+    {[
+      { level: 0, className: "", label: "Flat", use: "Default page content" },
+      {
+        level: 1,
+        className: "shadow-sm",
+        label: "shadow-sm",
+        use: "Resting cards",
+      },
+      {
+        level: 2,
+        className: "shadow-md",
+        label: "shadow-md",
+        use: "Card hover state",
+      },
+      {
+        level: 3,
+        className: "shadow-lg",
+        label: "shadow-lg",
+        use: "Floating action button",
+      },
+      {
+        level: 4,
+        className: "shadow-2xl",
+        label: "shadow-2xl",
+        use: "Tooltips, popovers, modals",
+      },
+    ].map((item) => (
+      <div
+        key={item.level}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 8,
+          width: 140,
+        }}
+      >
+        <div
+          className={`bg-base-gray ${item.className}`}
+          style={{
+            width: 96,
+            height: 64,
+            borderRadius: 16,
+          }}
+        />
+        <strong style={{ fontSize: 13 }}>{item.label}</strong>
+        <span
+          className="text-text-tertiary"
+          style={{ fontSize: 11, textAlign: "center" }}
+        >
+          {item.use}
+        </span>
+      </div>
+    ))}
+  </div>
+</Unstyled>
+
+**Inverse elevation** — tooltips, the chat widget panel, and modals use
+`{colors.foreground}` fill with `{colors.background}` text (a dark chip on the light
+page), at `shadow-xl`–`shadow-2xl`.
+
+**Journal paper shadows** — soft, plum-tinted drops, never a hard offset. Only
+paper (prints, pages, stickers) carries them (**The Paper Lift Rule**).
+
+- **Print** — `0 18px 36px -12px rgb(61 0 25 / 0.45)`: taped photos, photo strips.
+- **Page** — `0 24px 48px -20px rgb(61 0 25 / 0.55)`: price page, day panel, plum note.
+- **Sticker** — `0 10px 24px -8px rgb(61 0 25 / 0.5)`: round plum stickers.
+
+<Unstyled>
+  <div style={{ display: "flex", flexWrap: "wrap", gap: 32, padding: 16 }}>
+    <div
+      className="bg-brand-yellow-100 shadow-[0_18px_36px_-12px_rgb(61_0_25/0.45)]"
+      style={{ width: 120, height: 140 }}
+    />
+    <div
+      className="bg-brand-yellow-100 shadow-[0_24px_48px_-20px_rgb(61_0_25/0.55)]"
+      style={{ width: 160, height: 140 }}
+    />
+    <p className="grid size-28 rotate-12 place-items-center rounded-full bg-brand-plum-900 text-center leading-tight font-black text-brand-yellow-400 shadow-[0_10px_24px_-8px_rgb(61_0_25/0.5)]">
+      Cupos
+      <br />
+      limitados
+    </p>
+  </div>
+</Unstyled>
+
+## Components
+
+### Logo
+
+The official marks were extracted from the Córdoba deck as raster PNGs and
+recolored to plum: `public/brand/pasaje-a-vos-lockup.png`,
+`pasaje-a-vos-seal.png`, `pasaje-a-vos-dove.png`. Use them; never redraw the
+marks. App icons use the color seal: transparent for the favicon and manifest
+icons, on a plum ground for the apple and maskable icons. **Pending:** official vector files.
+
+### Buttons
+
+`button-primary`: fill `{colors.primary}`, label `{colors.primary-foreground}`, shape
+`{rounded.md}`. Confirmed padding variants: `px-8 py-3` (standard CTA), `h-12` +
+`text-base` (larger hero CTA). Implemented as [`Button`](?path=/docs/ui-button--docs)
+— see its own docs page for every variant/size.
+
+<Unstyled>
+  <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+    <Button variant="primary">Standard CTA</Button>
+    <Button variant="primary" size="lg">
+      Hero CTA
+    </Button>
+  </div>
+</Unstyled>
+
+### Cards
+
+`card`: fill `{colors.card}`, 1px `{colors.border}` border, shape
+`{rounded.2xl}`. Confirmed padding variants: `p-6`, `p-7`, `px-8 py-7`. Hover adds
+a `{colors.primary}`-tinted border and, on some tiles, lifts from `shadow-sm` to
+`shadow-md`. _Not yet built as a component — spec only._
+
+### Travel-journal pieces
+
+The signature language of the public pages (`app/_components/`). Collage pieces
+compose a section; never scatter them as ornament.
+
+- **TapedPhoto** — a photo print on a pale yellow-100 mount (`p-2.5 pb-3`,
+  `sm:p-3`), square corners, the Print shadow, one strip of washi tape, an
+  optional short italic caption in plum-950.
+- **PhotoStrip** — three `aspect-[3/4]` frames on one mount, one caption.
+- **WashiTape** — terracotta or lilac raster strip at 90% opacity, pinned left,
+  right or center; decorative (`alt=""`).
+- **Stickers** — round plum-900 discs with black-weight yellow type, tilted, with
+  the Sticker shadow. A sticker is a fact, not a button.
+- **Stamps** — the seal and the dove, rotated, decorative.
+- **“Agotado” stamp** — 3px `destructive` border and ink, `md` radius, black
+  uppercase at 0.12em, rotated −12°.
+- **Journal page** — an `aria-hidden` backing sheet (yellow-100 or plum-900)
+  tilted ~1° with the Page shadow and washi tape; content upright on top.
+- **Fact and value chips** — `full` pills, `px-4 py-1.5`, semibold; outline
+  (2px `primary` border) or filled (`primary`).
+
+**Settle motion** — paper carries `.settle` and settles once on scroll
+(`translate: 0 2.5rem; scale: 0.94` → rest, `animation-timeline: view()`).
+Visible by default: the motion applies only under
+`prefers-reduced-motion: no-preference` and `@supports (animation-timeline:
+view())`. Motion never gates visibility.
+
+### Day tabs
+
+An ARIA tabs widget: `role="tablist"` with a label; `role="tab"` buttons with
+`aria-selected`, `aria-controls` and a roving `tabIndex`; ArrowLeft/Right wrap,
+Home/End jump. Every `tabpanel` is server-rendered and inactive ones are
+`hidden`. Inactive tabs are plum-900 with yellow type; the selected tab turns
+`card` and joins the panel (`rounded-t-xl` tab, `rounded-b-2xl rounded-tr-2xl`
+panel, Page shadow).
+
+### Overlays
+
+`tooltip`: inverse fill (`{colors.foreground}` background, `{colors.background}` text),
+`{rounded.xl}`, `shadow-xl`, `{typography.caption}` text. The chat widget panel
+and modals follow the same inverse-elevation logic at `{rounded.2xl}` and
+`shadow-2xl`. _Not yet built as a component — spec only._
+
+### Inputs & forms
+
+Confirmed `bg-transparent` fields (no filled input background) inside a bordered
+container — no separate "field fill" color the way some systems use a tinted
+input background. Implemented as [`Input`](?path=/docs/ui-input--docs) — see its
+own docs page for every state.
+
+<Unstyled>
+  <div
+    style={{ display: "flex", flexDirection: "column", gap: 16, width: 280 }}
+  >
+    <Input placeholder="Email address" />
+    <Input
+      placeholder="Invalid email"
+      aria-invalid
+      defaultValue="not-an-email"
+    />
+  </div>
+</Unstyled>
+
+## Do's and Don'ts
+
+**Do**
+
+- Keep the page yellow and cards pale yellow.
+- Use plum for text, actions, links, hover and focus.
+- Use yellow, lilac, terracotta and olive as section/surface colors with plum
+  or near-black text on them (or white text only on plum).
+- Give each section one field and scope `dark` to the copy column on a plum
+  field.
+- Set headlines in black (900) Montserrat with tight negative tracking;
+  emphasize key words in extra-bold inside regular sentences.
+- Show the trip's real photos as taped prints; build each section from journal
+  pieces and tilt only the paper.
+- Keep every collage piece inside the 20px mobile gutter.
+- Give paper the `settle` class — visible by default, motion only with
+  `no-preference` and `animation-timeline` support.
+- Keep shapes round and friendly: pills for chips, 16px cards, square paper.
+
+**Don't**
+
+- Don't put yellow text on light surfaces, terracotta text on yellow, or white
+  text on yellow, terracotta or olive — it fails contrast.
+- Don't re-typeset or redraw the wordmark, seal or dove — use the files in
+  `public/brand/`.
+- Don't put a kicker or eyebrow above a headline.
+- Don't rotate headlines, running copy, chips or CTAs.
+- Don't use hard offset shadows or borders on paper.
+- Don't sprinkle tape, stickers or stamps as loose ornament.
+- Don't introduce new hues outside the brand palette.
+- Don't go corporate: no cold grays, sharp-cornered UI or stock-office imagery.

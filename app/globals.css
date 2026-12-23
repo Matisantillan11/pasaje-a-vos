@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+/*
+ * Pasaje A Vos design tokens. Source material: the @pasajeavos Instagram
+ * carousel (Oct 2026) and the "Argentina · Córdoba · Febrero 2027" trip deck.
+ *   - Brand hues (plum, yellow, lilac, terracotta, olive, cream) were read
+ *     from the deck's vector fills and cross-checked against the rendered
+ *     slides. They are inferred, not taken from an official style guide, so
+ *     replace them if Pasaje A Vos ever publishes exact hexes.
+ *   - Each brand hue has a --color-brand-<name>-50…900 HSL scale with the
+ *     brand hex kept at the step closest to its lightness.
+ *   - gray     -> warm stone neutral (hue 28°, sat 18%) that sits on the
+ *                 deck's cream pages.
+ *   - error/warning/success/blue/aqua -> muted status scales kept from the
+ *                 boilerplate; they read as their meaning without fighting
+ *                 the brand hues.
+ *
+ * On top of the raw scales sits a shadcn-style semantic layer (background,
+ * foreground, card, primary, …, each with a -foreground pair). Components
+ * use only these semantic names, so retheming means editing an alias here.
+ * Light: the signature yellow is the page; plum carries text, actions,
+ * hover and focus.
+ * Dark ("plum night"): plum-tinted floor with the signature yellow as
+ * primary, echoing the deck's plum slides and the yellow-on-dark posts.
+ */
+@theme {
+  /* Base */
+  --color-base-white: #ffffff;
+  --color-base-white-80: #ffffffcc;
+  --color-base-black: #000000;
+  --color-base-gray: #f9f7f6;
+  --color-base-skeleton: #f2f0ed;
+
+  /* Brand (inferred from the Instagram posts and the Córdoba deck) */
+  --color-brand-cream: #f2f1eb;
+  --color-brand-sand: #ede1cf;
+
+  /* Plum — brand #5A0528 anchored at 900; 950 is the deck's text plum */
+  --color-brand-plum-50: #fdf2f6;
+  --color-brand-plum-100: #fae5ee;
+  --color-brand-plum-200: #f8d3e2;
+  --color-brand-plum-300: #f5b8d1;
+  --color-brand-plum-400: #f08eb7;
+  --color-brand-plum-500: #ec5693;
+  --color-brand-plum-600: #e91c70;
+  --color-brand-plum-700: #bc1057;
+  --color-brand-plum-800: #86093c;
+  --color-brand-plum-900: #5a0528;
+  --color-brand-plum-950: #3d0019;
+
+  /* Yellow — brand #FFF361 anchored at 400 (the Instagram headline yellow) */
+  --color-brand-yellow-50: #fefdf0;
+  --color-brand-yellow-100: #fefce2;
+  --color-brand-yellow-200: #fefacd;
+  --color-brand-yellow-300: #fef8af;
+  --color-brand-yellow-400: #fff361;
+  --color-brand-yellow-500: #fcee45;
+  --color-brand-yellow-600: #f8e60c;
+  --color-brand-yellow-700: #c3b509;
+  --color-brand-yellow-800: #877d08;
+  --color-brand-yellow-900: #474205;
+
+  /* Lilac — brand #CC9DDB anchored at 400 (the dove mark) */
+  --color-brand-lilac-50: #f9f4fb;
+  --color-brand-lilac-100: #f3e9f6;
+  --color-brand-lilac-200: #ebdaf1;
+  --color-brand-lilac-300: #e0c4e9;
+  --color-brand-lilac-400: #cc9ddb;
+  --color-brand-lilac-500: #b776cb;
+  --color-brand-lilac-600: #9e4bb9;
+  --color-brand-lilac-700: #7c3b91;
+  --color-brand-lilac-800: #572a65;
+  --color-brand-lilac-900: #2e1735;
+
+  /* Terracotta — brand #E95E32 anchored at 600 */
+  --color-brand-terracotta-50: #fdf5f2;
+  --color-brand-terracotta-100: #faeae5;
+  --color-brand-terracotta-200: #f8dcd3;
+  --color-brand-terracotta-300: #f4c7b8;
+  --color-brand-terracotta-400: #f0a68f;
+  --color-brand-terracotta-500: #eb7a57;
+  --color-brand-terracotta-600: #e95e32;
+  --color-brand-terracotta-700: #b63c16;
+  --color-brand-terracotta-800: #7e2b11;
+  --color-brand-terracotta-900: #43180a;
+
+  /* Olive — brand #AA9F31 anchored at 700 */
+  --color-brand-olive-50: #fbfaf4;
+  --color-brand-olive-100: #f7f5e9;
+  --color-brand-olive-200: #f2efd9;
+  --color-brand-olive-300: #eae7c2;
+  --color-brand-olive-400: #e0da9f;
+  --color-brand-olive-500: #d2c96f;
+  --color-brand-olive-600: #c5b93f;
+  --color-brand-olive-700: #aa9f31;
+  --color-brand-olive-800: #6e6721;
+  --color-brand-olive-900: #3a3712;
+
+  /* Gray (warm stone neutral) */
+  --color-gray-50: #f9f7f6;
+  --color-gray-100: #f2f0ed;
+  --color-gray-200: #e8e3de;
+  --color-gray-300: #dbd3cc;
+  --color-gray-400: #c9bcb1;
+  --color-gray-500: #b2a090;
+  --color-gray-600: #967e69;
+  --color-gray-700: #756252;
+  --color-gray-800: #4b3f34;
+  --color-gray-900: #27211b;
+
+  /* Error */
+  --color-error-50: #fdf2f2;
+  --color-error-100: #fbe5e5;
+  --color-error-200: #f6c6c6;
+  --color-error-300: #ee9696;
+  --color-error-400: #e55d5d;
+  --color-error-500: #d32222;
+  --color-error-600: #af1d1d;
+  --color-error-700: #8c1717;
+  --color-error-800: #6e1212;
+  --color-error-900: #4f0d0d;
+
+  /* Warning */
+  --color-warning-50: #fdfaf1;
+  --color-warning-100: #fcf5e3;
+  --color-warning-200: #f8e8c3;
+  --color-warning-300: #f3d795;
+  --color-warning-400: #edc15a;
+  --color-warning-500: #e6a819;
+  --color-warning-600: #c18d15;
+  --color-warning-700: #9c7211;
+  --color-warning-800: #7c5b0e;
+  --color-warning-900: #5c430a;
+
+  /* Success (muted sage — new, no equivalent on the site) */
+  --color-success-50: #f0f9f5;
+  --color-success-100: #daf1e6;
+  --color-success-200: #b5e3cc;
+  --color-success-300: #81cfa8;
+  --color-success-400: #4ebc85;
+  --color-success-500: #389466;
+  --color-success-600: #2e7a54;
+  --color-success-700: #266445;
+  --color-success-800: #1d4e36;
+  --color-success-900: #163b29;
+
+  /* Blue (muted slate — new, no equivalent on the site) */
+  --color-blue-50: #f3f8fc;
+  --color-blue-100: #e3eff7;
+  --color-blue-200: #c4dcee;
+  --color-blue-300: #90bedf;
+  --color-blue-400: #61a2d1;
+  --color-blue-500: #398bc6;
+  --color-blue-600: #3178aa;
+  --color-blue-700: #28618a;
+  --color-blue-800: #204e6f;
+  --color-blue-900: #17384f;
+
+  /* Aqua (muted teal — new, no equivalent on the site) */
+  --color-aqua-50: #f1f9f8;
+  --color-aqua-100: #dff1f0;
+  --color-aqua-200: #bfe3e0;
+  --color-aqua-300: #90d0ca;
+  --color-aqua-400: #62bcb4;
+  --color-aqua-500: #46a49c;
+  --color-aqua-600: #3c8b85;
+  --color-aqua-700: #31726d;
+  --color-aqua-800: #26594b;
+  --color-aqua-900: #1c403d;
+
+  /* Info — sparse alias into the blue family, same relationship as the reference (info-100 = blue-800) */
+  --color-info-50: #f3f8fc;
+  --color-info-100: #204e6f;
+
+  /* Semantic: icons */
+  --color-icons-primary: #c9bcb1;
+
+  /* Semantic: borders */
+  --color-borders-primary: #dbd3cc;
+  --color-borders-secondary: #e8e3de;
+  --color-borders-tertiary: #f2f0ed;
+  --color-borders-disabled: #dbd3cc;
+  --color-borders-error: #ee9696;
+  --color-borders-error-solid: #af1d1d;
+  --color-borders-warning: #f3d795;
+  --color-borders-warning-solid: #c18d15;
+  --color-borders-success: #81cfa8;
+  --color-borders-success-solid: #2e7a54;
+  --color-borders-brand: #f5b8d1;
+  --color-borders-brand-solid: #5a0528;
+
+  /* Semantic: text */
+  --color-text-primary: #3d0019;
+  --color-text-secondary: #756252;
+  --color-text-tertiary: #967e69;
+  --color-text-quaternary: #b2a090;
+  --color-text-white: #ffffff;
+  --color-text-disabled: #b2a090;
+  --color-text-error: #af1d1d;
+  --color-text-success: #2e7a54;
+  --color-text-android: #5d5e5f;
+
+  --color-black-tooltip: #1c1712;
+
+  /* Semantic: shadcn-style tokens (what components are styled against) */
+  --color-background: var(--color-brand-yellow-400);
+  --color-foreground: var(--color-text-primary);
+  --color-card: var(--color-brand-yellow-100);
+  --color-card-foreground: var(--color-text-primary);
+  --color-primary: var(--color-brand-plum-900);
+  --color-primary-foreground: var(--color-text-white);
+  --color-secondary: var(--color-brand-yellow-300);
+  --color-secondary-foreground: var(--color-text-primary);
+  --color-muted: var(--color-brand-yellow-300);
+  --color-muted-foreground: var(--color-brand-plum-800);
+  --color-accent: var(--color-brand-plum-900);
+  --color-accent-foreground: var(--color-text-white);
+  --color-destructive: var(--color-error-600);
+  --color-destructive-foreground: var(--color-text-white);
+  --color-border: var(--color-brand-yellow-800);
+  --color-input: var(--color-brand-yellow-800);
+  --color-ring: var(--color-brand-plum-900);
+
+  /* Typography */
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, ui-monospace, monospace;
+
+  /* Radius */
+  --radius: 0.75rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* "Plum night": plum-tinted floor (hue 335°, sat 30%) with the signature yellow as primary. */
+.dark {
+  color-scheme: dark;
+  --color-background: #1b0e13;
+  --color-card: #24141b;
+  --color-muted: #351d27;
+  --color-secondary: #351d27;
+  --color-accent: #422430;
+  --color-border: #502b3a;
+  --color-input: #502b3a;
+  --color-foreground: var(--color-gray-50);
+  --color-card-foreground: var(--color-gray-50);
+  --color-secondary-foreground: var(--color-gray-50);
+  --color-accent-foreground: var(--color-gray-50);
+  --color-muted-foreground: var(--color-gray-400);
+  --color-primary: var(--color-brand-yellow-400);
+  --color-primary-foreground: var(--color-brand-plum-900);
+  --color-ring: var(--color-brand-yellow-400);
+  --color-destructive: var(--color-error-400);
+  --color-destructive-foreground: var(--color-gray-900);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Browser surfaces carry the brand too. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  scrollbar-color: var(--color-primary) var(--color-background);
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Journal prints settle onto the page once as they scroll in. Visible by
+   default; only browsers with scroll-driven animations get the motion. */
+@keyframes settle {
+  from {
+    translate: 0 2.5rem;
+    scale: 0.94;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .settle {
+      animation: settle cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}

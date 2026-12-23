@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T00:00:00.000Z",
+  "title": "Design System: Pasaje A Vos",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Instagram Yellow Page",
+        "canonical": "#FFF361",
+        "tonalRamp": [
+          "#474205",
+          "#877D08",
+          "#C3B509",
+          "#F8E60C",
+          "#FCEE45",
+          "#FFF361",
+          "#FEF8AF",
+          "#FEFCE2"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Pale Yellow Paper",
+        "canonical": "#FEFCE2"
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Text Plum",
+        "canonical": "#3D0019"
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Plum 800",
+        "canonical": "#86093C"
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Dark Yellow Rule",
+        "canonical": "#877D08"
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Deep Plum",
+        "canonical": "#5A0528",
+        "tonalRamp": [
+          "#3D0019",
+          "#5A0528",
+          "#86093C",
+          "#BC1057",
+          "#E91C70",
+          "#F08EB7",
+          "#F8D3E2",
+          "#FDF2F6"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Deep Plum (hover)",
+        "canonical": "#5A0528"
+      },
+      "destructive": {
+        "role": "neutral",
+        "displayName": "Stamp Red",
+        "canonical": "#AF1D1D"
+      },
+      "brand-yellow-100": {
+        "role": "neutral",
+        "displayName": "Print Mount",
+        "canonical": "#FEFCE2"
+      },
+      "brand-yellow-400": {
+        "role": "secondary",
+        "displayName": "Sticker Yellow",
+        "canonical": "#FFF361"
+      },
+      "brand-plum-900": {
+        "role": "primary",
+        "displayName": "Plum Field",
+        "canonical": "#5A0528"
+      },
+      "brand-plum-950": {
+        "role": "neutral",
+        "displayName": "Ink Plum",
+        "canonical": "#3D0019"
+      },
+      "brand-lilac-400": {
+        "role": "tertiary",
+        "displayName": "Dove Lilac",
+        "canonical": "#CC9DDB",
+        "tonalRamp": [
+          "#2E1735",
+          "#572A65",
+          "#7C3B91",
+          "#9E4BB9",
+          "#B776CB",
+          "#CC9DDB",
+          "#EBDAF1",
+          "#F9F4FB"
+        ]
+      },
+      "brand-terracotta-400": {
+        "role": "tertiary",
+        "displayName": "Sierra Terracotta",
+        "canonical": "#F0A68F",
+        "tonalRamp": [
+          "#43180A",
+          "#7E2B11",
+          "#B63C16",
+          "#E95E32",
+          "#EB7A57",
+          "#F0A68F",
+          "#F8DCD3",
+          "#FDF5F2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "heading-1": {
+        "displayName": "Hero Headline",
+        "purpose": "Page hero headline; fluid clamp(3.25rem, 8vw, 6rem), black weight, -0.04em."
+      },
+      "heading-2": {
+        "displayName": "Section Headline",
+        "purpose": "Section headlines; fluid clamp(2.25rem, 5vw, 4rem), text-balance."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "In-section headings at 900 weight."
+      },
+      "title": { "displayName": "Title", "purpose": "Card/feature titles." },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Small UI labels and fact chips."
+      },
+      "label-caps": {
+        "displayName": "Tab Label",
+        "purpose": "The uppercase 'Día N' line inside a day tab only; never a kicker."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lead and body paragraphs, 34-40rem measure."
+      },
+      "caption-print": {
+        "displayName": "Print Caption",
+        "purpose": "Italic captions under taped prints, 14px to 16px."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Tooltip/badge microcopy."
+      }
+    },
+    "shadows": [
+      {
+        "name": "print",
+        "value": "0 18px 36px -12px rgb(61 0 25 / 0.45)",
+        "purpose": "Taped photos and photo strips."
+      },
+      {
+        "name": "page",
+        "value": "0 24px 48px -20px rgb(61 0 25 / 0.55)",
+        "purpose": "Journal pages: the price page, the day panel, the plum note (0.6 alpha)."
+      },
+      {
+        "name": "sticker",
+        "value": "0 10px 24px -8px rgb(61 0 25 / 0.5)",
+        "purpose": "Round plum stickers."
+      }
+    ],
+    "motion": [
+      {
+        "name": "settle",
+        "value": "settle cubic-bezier(0.16, 1, 0.3, 1) both; animation-timeline: view(); animation-range: entry 0% entry 70%",
+        "purpose": "Paper settles once on scroll from translate 0 2.5rem / scale 0.94. Only under prefers-reduced-motion: no-preference and @supports (animation-timeline: view()); visible by default."
+      },
+      {
+        "name": "scroll",
+        "value": "scroll-behavior: smooth; scroll-padding-top: 5.5rem",
+        "purpose": "Anchor jumps clear the sticky header; auto under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The page's primary action (pre-register), plum with white label, arrow-up-right for the external form.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Quiero preinscribirme <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 32px; background: var(--color-primary); color: var(--color-primary-foreground); font-family: var(--font-sans); font-size: 16px; font-weight: 700; border-radius: calc(var(--radius) - 2px); text-decoration: none; transition: background-color 0.15s; } .ds-btn-primary:hover { background: color-mix(in srgb, var(--color-primary) 70%, transparent); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }"
+    },
+    {
+      "name": "WhatsApp Link",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "Secondary action: semibold underlined link with a message icon, beside the primary button.",
+      "html": "<a class=\"ds-link-secondary\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg>Escribinos por WhatsApp</a>",
+      "css": ".ds-link-secondary { display: inline-flex; align-items: center; gap: 8px; color: var(--color-foreground); font-family: var(--font-sans); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } .ds-link-secondary:hover { text-decoration-thickness: 3px; } .ds-link-secondary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; border-radius: 2px; }"
+    },
+    {
+      "name": "Taped Photo",
+      "kind": "card",
+      "refersTo": "taped-photo",
+      "description": "A trip photo printed on a pale mount, held by washi tape, italic caption; tilted by its caller.",
+      "html": "<figure class=\"ds-print\"><span class=\"ds-print-tape\" aria-hidden=\"true\"></span><div class=\"ds-print-photo\"></div><figcaption class=\"ds-print-caption\">fogón bajo las estrellas</figcaption></figure>",
+      "css": ".ds-print { position: relative; width: 220px; margin: 24px; padding: 12px; background: var(--color-brand-yellow-100); color: var(--color-brand-plum-950); box-shadow: 0 18px 36px -12px rgb(61 0 25 / 0.45); transform: rotate(-3deg); font-family: var(--font-sans); } .ds-print-photo { aspect-ratio: 4 / 5; background: linear-gradient(160deg, var(--color-brand-plum-900), var(--color-brand-terracotta-600)); } .ds-print-caption { padding-top: 10px; font-size: 15px; line-height: 1.375; font-style: italic; } .ds-print-tape { position: absolute; top: -12px; left: -16px; width: 96px; height: 28px; background: var(--color-brand-terracotta-500); opacity: 0.9; transform: rotate(-18deg); z-index: 1; }"
+    },
+    {
+      "name": "Sticker",
+      "kind": "custom",
+      "refersTo": "sticker",
+      "description": "Round plum sticker with black-weight yellow type; a tilted fact, not a button.",
+      "html": "<p class=\"ds-sticker\">Cupos<br>limitados</p>",
+      "css": ".ds-sticker { display: grid; place-items: center; width: 112px; height: 112px; margin: 16px; border-radius: 9999px; background: var(--color-brand-plum-900); color: var(--color-brand-yellow-400); font-family: var(--font-sans); font-size: 16px; font-weight: 900; line-height: 1.25; text-align: center; transform: rotate(12deg); box-shadow: 0 10px 24px -8px rgb(61 0 25 / 0.5); }"
+    },
+    {
+      "name": "Fact Chip",
+      "kind": "chip",
+      "refersTo": "chip-outline",
+      "description": "Outline pill for trip facts and values; a filled pill may close the list.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\">24 al 28 de febrero</li><li class=\"ds-chip\">Los Gigantes, Córdoba</li><li class=\"ds-chip ds-chip-filled\">¡Y mucho networking!</li></ul>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; font-family: var(--font-sans); } .ds-chip { padding: 6px 16px; border: 2px solid var(--color-primary); border-radius: 9999px; color: var(--color-foreground); font-size: 14px; font-weight: 600; } .ds-chip-filled { background: var(--color-primary); color: var(--color-primary-foreground); font-weight: 800; }"
+    },
+    {
+      "name": "Day Tabs",
+      "kind": "nav",
+      "refersTo": "day-tab",
+      "description": "ARIA tabs for the five days: plum tabs with yellow type; the selected tab joins the pale panel.",
+      "html": "<div class=\"ds-days\"><div class=\"ds-tablist\" role=\"tablist\" aria-label=\"Días del viaje\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\"><span class=\"ds-tab-caps\">Día 1</span><span class=\"ds-tab-name\">Llegar</span></button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"ds-tab-caps\">Día 2</span><span class=\"ds-tab-name\">Reconocer</span></button></div><div class=\"ds-panel\" role=\"tabpanel\">Día 1 · Llegar</div></div>",
+      "css": ".ds-days { padding: 24px; background: var(--color-brand-lilac-400); font-family: var(--font-sans); } .ds-tablist { display: flex; gap: 8px; } .ds-tab { padding: 12px 20px 10px; border: 0; border-radius: 16px 16px 0 0; background: var(--color-brand-plum-900); color: var(--color-brand-yellow-400); text-align: left; cursor: pointer; transition: background-color 0.15s; } .ds-tab:hover { background: var(--color-brand-plum-800); } .ds-tab[aria-selected=\"true\"] { background: var(--color-card); color: var(--color-card-foreground); } .ds-tab:focus-visible { outline: 2px solid var(--color-brand-plum-950); outline-offset: 2px; } .ds-tab-caps { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; } .ds-tab-name { display: block; font-size: 18px; font-weight: 900; } .ds-panel { padding: 24px; border-radius: 0 16px 16px 16px; background: var(--color-card); color: var(--color-card-foreground); font-size: 24px; font-weight: 900; box-shadow: 0 24px 48px -20px rgb(61 0 25 / 0.55); }"
+    },
+    {
+      "name": "Agotado Stamp",
+      "kind": "custom",
+      "refersTo": "stamp-sold-out",
+      "description": "Rubber-stamp mark for a sold-out offer, beside the struck-through price.",
+      "html": "<span class=\"ds-stamp\">Agotado</span>",
+      "css": ".ds-stamp { display: inline-block; margin: 16px; padding: 4px 10px; border: 3px solid var(--color-destructive); border-radius: calc(var(--radius) - 2px); color: var(--color-destructive); font-family: var(--font-sans); font-size: 18px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; transform: rotate(-12deg); }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Sticky yellow header: lockup, semibold anchors (lg and up), compact primary CTA.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-header-logo\">PASAJE A VOS</span><nav><a class=\"ds-header-link\" href=\"#\">El lugar</a><a class=\"ds-header-link\" href=\"#\">Los 5 días</a></nav><a class=\"ds-header-cta\" href=\"#\">Preinscribirme</a></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 32px; background: color-mix(in srgb, var(--color-background) 95%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 15%, transparent); font-family: var(--font-sans); color: var(--color-foreground); } .ds-header-logo { font-weight: 900; letter-spacing: 0.02em; } .ds-header nav { display: flex; gap: 32px; } .ds-header-link { color: inherit; font-weight: 600; text-decoration: none; text-underline-offset: 6px; } .ds-header-link:hover { text-decoration: underline; } .ds-header-link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; } .ds-header-cta { height: 40px; display: inline-flex; align-items: center; padding: 0 32px; border-radius: calc(var(--radius) - 2px); background: var(--color-primary); color: var(--color-primary-foreground); font-size: 14px; font-weight: 700; text-decoration: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Welcome-Kit Travel Journal",
+    "overview": "Pasaje A Vos designs transformative trips for creative women, fusing outdoor adventure and connection with nature with practical tools for personal and professional growth. The visual language comes straight from its Instagram carousel and trip decks: photos of women outdoors under a dark overlay, huge bold Montserrat headlines in the signature yellow, and full-bleed slides in plum, lilac, terracotta and olive — the colors of a sierra at sunset.\n\nIn the product UI that becomes: a yellow page with paler yellow cards, and a deep plum for text, buttons, hover and focus. Lilac, terracotta and olive live as brand scales for section backgrounds, illustrations and marketing moments.\n\nThe landing turned that into a travel journal: real trip photos taped onto the yellow page as prints on pale mounts, washi tape in terracotta and lilac, round plum stickers, the seal and the dove as stamps, ordered like a trip already underway. Collage pieces build each section's composition; they are never sprinkled as ornament. It is deliberately not the travel-agency template (hero photo + package cards + price table).",
+    "keyCharacteristics": [
+      "Yellow page (`var(--color-background)`) with paler yellow cards — the Instagram yellow is the base",
+      "Deep plum `{colors.primary}` / `{colors.accent}` for text, actions, hover and focus",
+      "A multi-hue brand palette (yellow, lilac, terracotta, olive) used as section/surface color, not as UI text color",
+      "Montserrat for everything: Black with tight tracking for headlines, Regular for body, Italic for captions",
+      "Round, friendly geometry: 12px base radius, pill chips; paper (prints, journal pages) stays square-cornered",
+      "Travel-journal component language: taped prints, washi tape, plum stickers, seal and dove stamps",
+      "Dark mode is \"plum night\": a plum-tinted floor with the signature yellow as the primary"
+    ],
+    "rules": [
+      {
+        "name": "The Dark Scope Rule",
+        "body": "On the plum closing field the `dark` class goes on the copy column only, so the semantic tokens flip locally (yellow primary button, light foreground) while the taped print beside it keeps its light paper. Never hand-pick inverted colors for a plum field; scope `dark`.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Field Rule",
+        "body": "One field per section, and fields alternate with the yellow page; two colored fields never touch.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Kicker Rule",
+        "body": "No eyebrow or kicker line above a headline — no small uppercase tagline, no section label. The headline opens the section on its own. Uppercase with wide tracking survives only as a functional label inside a control (the day tab's \"Día N\") and on the \"Agotado\" stamp; never whole sentences.",
+        "section": "typography"
+      },
+      {
+        "name": "The Inside-the-Gutter Rule",
+        "body": "On mobile every collage element — tape, stickers, stamps, rotated prints — stays inside the 20px gutter (`left-4`, `right-3`, `right-0`); the negative offsets that let pieces hang past the edge (`sm:-right-6`, `sm:-left-4`) only start at `sm:`. `<main>` carries `overflow-x-clip` as the safety net, never as the fix.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper Lift Rule",
+        "body": "Only paper objects (prints, pages, stickers) carry the journal shadows; text, chips, buttons and stamps sit flat on the page.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Paper Rule",
+        "body": "Prints and journal pages are cut paper: square corners, no border. Rounding belongs to UI (chips, buttons, tabs, cards) and to stickers.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Tilted Paper Rule",
+        "body": "Rotation lives only on the paper layer: prints (`±1°`–`6°`), tape, stickers (`±10°`–`12°`), stamps and the background sheet of a journal page. Headlines, running copy, chips and CTAs stay level. When a page tilts, rotate an `aria-hidden` backing sheet and keep its content upright on top (the price page and the plum note do this).",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Keep the page yellow and cards pale yellow — the Instagram yellow is the base.",
+      "Use plum for text, actions, links, hover and focus.",
+      "Use yellow, lilac, terracotta and olive as section/surface colors with plum or near-black text on them (or white text only on plum).",
+      "Give each section one field (terracotta-400, lilac-400, plum-900 or the yellow page) and scope `dark` to the copy column on a plum field.",
+      "Set headlines in black (900) Montserrat with tight negative tracking; emphasize key words in extra-bold inside regular sentences.",
+      "Show the trip's real photos as taped prints: yellow-100 mount, Print shadow, terracotta or lilac washi tape, a short italic caption.",
+      "Build each section's composition from journal pieces (prints, strips, stickers, stamps, journal pages); tilt only the paper.",
+      "Keep every collage piece inside the 20px mobile gutter; let pieces hang past the edge only from `sm:` up.",
+      "Give paper the `settle` class so it lands once on scroll — visible by default, motion only with `no-preference` and `animation-timeline` support.",
+      "Keep shapes round and friendly: pills for chips, 16px cards, square paper.",
+      "Theme with semantic tokens; check every new screen in light **and** dark."
+    ],
+    "donts": [
+      "Don't put yellow text on light surfaces, terracotta text on yellow, or white text on yellow, terracotta or olive — it fails contrast.",
+      "Don't re-typeset or redraw the wordmark, seal or dove — use the files in `public/brand/`.",
+      "Don't put a kicker or eyebrow above a headline; the headline opens the section.",
+      "Don't rotate headlines, running copy, chips or CTAs; tilt the backing sheet and keep the content level.",
+      "Don't use hard offset shadows or borders on paper; journal shadows are soft, blurred and plum-tinted.",
+      "Don't hide content until it animates in; motion never gates visibility.",
+      "Don't sprinkle tape, stickers or stamps as loose ornament, or add tape colors beyond terracotta and lilac.",
+      "Don't fall back to the agency template (hero photo + package cards + price table).",
+      "Don't introduce new hues outside the brand palette; the five brand colors plus status scales are the whole set.",
+      "Don't go corporate: no cold grays, sharp-cornered UI or stock-office imagery.",
+      "Don't hard-code `bg-white`, `text-black` or hex colors in components; name brand primitives only for section fields and journal paper, semantic tokens everywhere else."
+    ]
+  }
+}

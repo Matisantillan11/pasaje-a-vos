@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-23T01:45:40.028Z",
+        "reason": "Brand commitment: Montserrat is the typeface of the Pasaje A Vos trip deck and Instagram posts (embedded fonts in brand-source PDF); chosen in brand-setup"
+      }
+    ]
+  }
+}
